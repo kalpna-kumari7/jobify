@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="./js/logout.js"></script>
+       <script src="./js/checkLogin.js"></script>
+
+        <script>
+  $(document).ready(function () {
+    checkLogin("private"); // dashboard protect 
+  });
+</script>
+
+
+    <!-- Toastify CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+
+    <!-- Toastify JS -->
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <style>
+      .profile-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .profile-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      }
+
+      .section-title {
+        color: #1e293b;
+        font-weight: 700;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 20px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #667eea;
+      }
+
+      .section-title i {
+        color: #667eea;
+        font-size: 24px;
+      }
+
+      .page-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 30px;
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+
+      .form-control,
+      .form-select {
+        border-radius: 10px;
+        border: 2px solid #e2e8f0;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+        font-size: 15px;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 14px 40px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 16px;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(102, 126, 234, 0.3);
+      }
+
+      .btn-secondary {
+        background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 14px 40px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        color: white;
+      }
+
+      .btn-secondary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(100, 116, 139, 0.3);
+      }
+
+      .input-group-text {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        border-radius: 10px 0 0 10px;
+        padding: 12px 15px;
+      }
+
+      .input-group .form-control,
+      .input-group .form-select {
+        border-left: 2px solid #e2e8f0;
+        border-radius: 0 10px 10px 0;
+      }
+
+      .info-text {
+        color: #64748b;
+        font-size: 13px;
+        margin-top: 5px;
+        font-style: italic;
+      }
+
+      .required {
+        color: #ef4444;
+        margin-left: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div
+      id="preloader"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.6);
+        z-index: 9999;
+        backdrop-filter: blur(2px);
+      "
+    >
+      <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%)">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-2 fw-semibold text-primary">Updating profile...</p>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <div class="row">
+        <!-- SIDEBAR -->
+        <aside class="col-12 col-md-3 col-lg-3 sidebar">
+          <div
+            class="profile d-flex justify-content-start align-content-center align-items-center gap-10"
+          >
+            <img
+              width="96"
+              height="96"
+              src="https://img.icons8.com/fluency/96/user-male-circle--v1.png"
+              alt="user-male-circle--v1"
+              class="rounded rounded-circle"
+              id="sidebarUserProfile"
+            />
+            <script>
+              // set user profile in sidebar
+                const userProfile  = localStorage.getItem("userProfileImage");
+                if(userProfile){
+                $("#sidebarUserProfile").attr("src", userProfile);
+                }
+
+            </script>
+            
+             <div class="mx-3">
+              <span style="font-weight: 600" id="displayUsername"></span> <br />
+              <span style="font-size: 13px; color: #7af131" id="displayRole">Employee</span>
+            </div>
+          </div>
+          <hr />
+            
+          <nav class="nav flex-column ">
+            <a href="index.html" class="nav-link">
+              <i class="fa-solid fa-house me-2"></i> Dashboard
+            </a>
+
+            <a href="" class="nav-link">
+              <i class="fa-solid fa-user-circle me-2"></i> Profile
+            </a>
+
+            <a href="skill.html" class="nav-link">
+              <i class="fa-solid fa-lightbulb me-2"></i> Skills
+            </a>
+
+            <a href="education.html" class="nav-link">
+              <i class="fa-solid fa-graduation-cap me-2"></i> Education
+            </a>
+
+            <a href="resume.html" class="nav-link">
+              <i class="fa-solid fa-file-alt me-2"></i> Resume
+            </a>
+
+            <a href="applied-jobs.html" class="nav-link">
+              <i class="fa-solid fa-briefcase me-2"></i> Applied Jobs
+            </a>
+
+            <a href="account.html" class="nav-link">
+              <i class="fa-solid fa-gear me-2"></i> Account
+            </a>
+
+
+            <a href=""  id="logout-btn"class="nav-link">
+              <i class="fa-solid fa-sign-out-alt  me-2"></i> Logout
+            </a>
+          </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="col-12 col-md-9 col-lg-9 main" id="mainContent">
+          <!-- Page Header -->
+          <div class="page-header">
+            <h2 class="mb-0"><i class="fas fa-user-edit me-2"></i>Update Profile</h2>
+            <p class="mb-0 mt-2" style="opacity: 0.9">Keep your profile information up to date</p>
+          </div>
+          <form id="profileForm">
+            <!-- Personal Information -->
+            <div class="profile-card">
+              <h4 class="section-title"><i class="fas fa-user"></i> Personal Information</h4>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Phone Number<span class="required">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                    <input
+                      type="tel"
+                      id="phone"
+                      class="form-control"
+                      placeholder="Enter phone number"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Date of Birth<span class="required">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                    <input type="date" id="dob" class="form-control" required />
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Gender<span class="required">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-venus-mars"></i></span>
+                  <select id="gender" class="form-select" required>
+                    <option value="">Select Gender</option>
+                    <option value="m">Male</option>
+                    <option value="f">Female</option>
+                    <option value="other">Other</option>
+                    <option value="prefer_not_to_say">Prefer not to say</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Location Details -->
+            <div class="profile-card">
+              <h4 class="section-title"><i class="fas fa-map-marker-alt"></i> Location Details</h4>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">City</label>
+                  <input
+                    type="text"
+                    id="city"
+                    class="form-control"
+                    placeholder="Enter your city"
+                    required
+                  />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Country</label>
+                  <select id="country" class="form-select" required>
+                    <option value="">Select Country</option>
+                    <option value="india">India</option>
+                    <option value="usa">United States</option>
+                    <option value="uk">United Kingdom</option>
+                    <option value="canada">Canada</option>
+                    <option value="australia">Australia</option>
+                    <option value="germany">Germany</option>
+                    <option value="singapore">Singapore</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">PIN Code</label>
+                <input
+                  type="text"
+                  id="pin_code"
+                  class="form-control"
+                  placeholder="Enter PIN code"
+                  required
+                />
+                <small class="info-text">Enter your postal/ZIP code</small>
+              </div>
+            </div>
+
+            <!-- Professional Information -->
+            <div class="profile-card">
+              <h4 class="section-title">
+                <i class="fas fa-briefcase"></i> Professional Information
+              </h4>
+
+              <div class="mb-3">
+                <label class="form-label">Years of Experience</label>
+                <select id="experience" class="form-select" required>
+                  <option value="">Select Experience</option>
+                  <option value="0-1">0-1 Years (Fresher)</option>
+                  <option value="1-2">1-2 Years</option>
+                  <option value="2-3">2-3 Years</option>
+                  <option value="3-5">3-5 Years</option>
+                  <option value="5-7">5-7 Years</option>
+                  <option value="7-10">7-10 Years</option>
+                  <option value="10+">10+ Years</option>
+                </select>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Preferred Job Type</label>
+                  <select id="preferred_job_type" class="form-select" required>
+                    <option value="">Select Job Type</option>
+                    <option value="full-time">Full-Time</option>
+                    <option value="part-time">Part-Time</option>
+                    <option value="contract">Contract</option>
+                    <option value="freelance">Freelance</option>
+                    <option value="internship">Internship</option>
+                    <option value="temporary">Temporary</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Preferred Work Location</label>
+                  <select id="preferred_location" class="form-select" required>
+                    <option value="">Select Location Type</option>
+                    <option value="remote">Remote</option>
+                    <option value="hybrid">Hybrid</option>
+                    <option value="on-site">On-Site</option>
+                    <option value="flexible">Flexible</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Expected Salary (Annual)</label>
+                <input
+                  type="text"
+                  id="expected_salary"
+                  class="form-control"
+                  placeholder="e.g., 8-10 LPA or 800000"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="profile-card">
+              <div class="d-flex gap-3 justify-content-end">
+                <button type="reset" class="btn btn-secondary">
+                  <i class="fas fa-undo me-2"></i>Reset
+                </button>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-save me-2"></i>Update Profile
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- profile -->
+        </main>
+
+        <!-- FOOTER -->
+          <footer class="text-white text-center py-3 w-100" style="background-color: #0d1725">
+          <p>
+            Crafted with passion by
+            <span class="text-warning">Ashutosh Pandey</span> and <span class="text-warning"
+              >Kalpna Singh</span
+            >
+            during our <strong>Amdox Internship</strong>. Together, we build meaningful experiences
+            for users.
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        // ---------- GET Request - Prefill Form ----------
+        
+        $.ajax({
+          url: "http://127.0.0.1:5000/dashboard/employee/",
+          type: "GET",
+          xhrFields: { withCredentials: true },
+          crossDomain: true,
+          success: function (response) {
+            if (response.success && response.data) {
+              const d = response.data;
+              $("#phone").val(d.phone || "");
+              $("#dob").val(d.dob ? d.dob.split("T")[0] : "");
+              $("#gender").val(d.gender ? d.gender.toLowerCase() : "");
+              $("#city").val(d.city || "");
+              $("#country").val(d.country ? d.country.toLowerCase() : "");
+              $("#pin_code").val(d.pin_code || "");
+              $("#experience").val(d.experience || "");
+              $("#preferred_job_type").val(
+                d.preferred_job_type ? d.preferred_job_type.toLowerCase() : ""
+              );
+              $("#preferred_location").val(
+                d.preferred_location ? d.preferred_location.toLowerCase() : ""
+              );
+              $("#expected_salary").val(d.expected_salary || "");
+            } else {
+              console.log("No profile data found.");
+            }
+          },
+          error: function (xhr) {
+            console.error("GET Error:", xhr.responseText);
+          },
+        });
+
+        // ---------- POST Request - Update Profile ----------
+        $("#profileForm").on("submit", function (e) {
+          e.preventDefault();
+
+          const formData = {
+            phone: $("#phone").val().trim(),
+            dob: $("#dob").val(),
+            gender: $("#gender").val(),
+            city: $("#city").val().trim(),
+            country: $("#country").val(),
+            pin_code: $("#pin_code").val(),
+            experience: $("#experience").val(),
+            preferred_job_type: $("#preferred_job_type").val(),
+            preferred_location: $("#preferred_location").val(),
+            expected_salary: $("#expected_salary").val(),
+          };
+
+          $.ajax({
+            url: "http://127.0.0.1:5000/dashboard/employee/update-profile",
+            type: "POST",
+            data: JSON.stringify(formData),
+            contentType: "application/json",
+            xhrFields: { withCredentials: true },
+            success: function (res) {
+              $("#preloader").fadeOut(200);
+              if (res.success) {
+                Toastify({
+                  text: "✅ Profile updated successfully!",
+                  duration: 3000,
+                  gravity: "top",
+                  position: "center",
+                  style: { background: "linear-gradient(to right, #00b09b, #96c93d)" },
+                }).showToast();
+              } else {
+                Toastify({
+                  text: "⚠️ " + res.message,
+                  duration: 3000,
+                  gravity: "top",
+                  position: "center",
+                  style: { background: "linear-gradient(to right, #ff5f6d, #ffc371)" },
+                }).showToast();
+              }
+            },
+            error: function (xhr) {
+              $("#preloader").fadeOut(200);
+              Toastify({
+                text: "❌ Server error! Please try again.",
+                duration: 3000,
+                gravity: "top",
+                position: "center",
+                style: { background: "linear-gradient(to right, #ff5f6d, #ffc371)" },
+              }).showToast();
+              console.error("POST Error:", xhr.responseText);
+            },
+          });
+        });
+      });
+
+
+///show name sidebar
+      const savedName = localStorage.getItem("username");
+              if (savedName) {
+                $("#displayUsername").text(savedName);
+              }
+    </script>
+  </body>
+</html>

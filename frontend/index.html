@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jobify</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      integrity="sha512-..."
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <link rel="stylesheet" href="assets/css/app.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container">
+        <a class="navbar-brand" href="#">Jobify</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+          aria-controls="navbarContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">Jobs</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html#team">Meet our developer</a>
+            </li>
+          </ul>
+          <div class="d-flex nav-btn">
+            <a class="btn btn-outline-primary me-2" href="auth/login.html">Login</a>
+            <a class="btn btn-primary" href="auth/register.html">Register</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-4">
+      <!-- Filter Row -->
+      <div class="collapse d-md-block" id="filterRow">
+        <form id="filter-bar" class="row g-2 align-items-center">
+          <div class="col-6 col-md">
+            <select class="form-select" id="filter-category"></select>
+          </div>
+          <div class="col-6 col-md">
+            <select class="form-select" id="filter-salary"></select>
+          </div>
+          <div class="col-6 col-md">
+            <select class="form-select" id="filter-experience"></select>
+          </div>
+          <div class="col-6 col-md">
+            <select class="form-select" id="filter-workmode"></select>
+          </div>
+          <div class="col-12 col-md">
+            <input type="text" class="form-control" id="search-input" placeholder="Search..." />
+          </div>
+          <div class="col-12 col-md-auto mt-2">
+            <button type="button" id="filter-btn" class="btn btn-primary w-100">Filter</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="container my-4 p-3">
+      <div class="row mb-4">
+        <div class="col-lg-6 col-sm-12 d-flex justify-content-between align-items-center">
+          <h2 class="h4">Job Openings (<span id="total_job_opening"></span>)</h2>
+          <button
+            class="btn btn-primary d-md-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#filterRow"
+            aria-expanded="false"
+            aria-controls="filterRow"
+          >
+            <i data-lucide="funnel" class="w-4 h-4 me-1"></i> Filters
+          </button>
+        </div>
+      </div>
+
+      <div class="row">
+        <!-- Left Column: Job List -->
+        <div class="col-lg-5 mb-3">
+          <div
+            id="jobListContainer"
+            class=""
+            style="height: 180vh; overflow: hidden; overflow-y: scroll"
+          ></div>
+        </div>
+
+        <!-- Right Column: Job Detail -->
+        <div class="col-lg-7 d-none d-lg-block" id="job-detail-side">
+          <div class="card">
+            <div class="card-body" id="job-detail-content">
+              <h4>Select a job to see details</h4>
+              <p class="text-muted">Click on a job from the left to view full details.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal for Mobile/Medium -->
+    <div class="modal fade" id="jobDetailModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Job Details</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body" id="job-detail-modal-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer-dark mt-5 pt-5 pb-4" style="background: #0d0d11; color: #dcdcdc">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <h4 class="fw-bold text-light mb-3">Stay Updated</h4>
+
+            <p class="small">
+              Join our community Notify Group to get alerts about new jobs, career tips, and
+              updates.
+            </p>
+
+            <div class="input-group mt-3">
+              <input type="email" class="form-control" placeholder="Enter email to join" />
+              <button class="btn btn-primary">Notify</button>
+            </div>
+
+            <div class="d-flex gap-4 mt-4">
+              <a href="#" class="text-light fs-4 footer-icon"><i class="bi bi-github"></i></a>
+              <a href="#" class="text-light fs-4 footer-icon"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-4">
+            <h5 class="fw-bold text-light mb-3">Quick Links</h5>
+            <ul class="list-unstyled small">
+              <li><a href="#" class="footer-link">Find Jobs</a></li>
+              <li><a href="#" class="footer-link">Companies</a></li>
+              <li><a href="#" class="footer-link">Career Guide</a></li>
+              <li><a href="#" class="footer-link">Resumes</a></li>
+            </ul>
+          </div>
+
+          <!-- Categories -->
+          <div class="col-lg-3 col-md-4">
+            <h5 class="fw-bold text-light mb-3">Popular Categories</h5>
+            <ul class="list-unstyled small">
+              <li><a href="#" class="footer-link">Software Development</a></li>
+              <li><a href="#" class="footer-link">Data Science</a></li>
+              <li><a href="#" class="footer-link">Designing</a></li>
+              <li><a href="#" class="footer-link">Sales & Marketing</a></li>
+            </ul>
+          </div>
+
+          <!-- Developer Info -->
+          <div class="col-lg-3 col-md-6">
+            <h5 class="fw-bold text-light mb-3">Developed By</h5>
+
+            <div class="developer-box p-3 rounded-3">
+              <p class="mb-1 fw-semibold">Ashutosh Pandey</p>
+              <small class="d-block mb-3">Full Stack Developer</small>
+
+              <p class="mb-1 fw-semibold">Kalpana Singh</p>
+              <small class="d-block">UI/UX & Frontend Developer</small>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-secondary mt-4" />
+
+        <div class="text-center small mt-3">© 2025 Jobify Portal. All Rights Reserved.</div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/applyJobs.js"></script>
+    <script src="assets/js/isLogedIn.js"></script>
+
+    <script>
+      // Check if employer  is already logged in then redirect to dashboard
+      const BASE_URL = window.location.origin;
+      $.ajax({
+        url: "http://127.0.0.1:5000/auth/isLoggedIn",
+        method: "POST",
+        xhrFields: { withCredentials: true },
+        crossDomain: true,
+        success: function (res) {
+          if (res.success) {
+            if (res.role === "employer") {
+              window.location.href = `${BASE_URL}/frontend/${res.redirectTo}`;
+            }
+          }
+        },
+      });
+    </script>
+  </body>
+</html>

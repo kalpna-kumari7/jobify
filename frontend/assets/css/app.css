@@ -1,0 +1,63 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.job-card:hover {
+  cursor: pointer;
+  background-color: #f4f6f8;
+}
+
+.job-card.active {
+  color: white;
+  background-color: #ebeff4;
+}
+
+/* Target the job list container scrollbar */
+#jobListContainer::-webkit-scrollbar {
+  width: 4px;
+  /* Thin width */
+}
+
+#jobListContainer::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  /* Light background */
+  border-radius: 10px;
+}
+
+#jobListContainer::-webkit-scrollbar-thumb {
+  background: #ebecee;
+  /* Bootstrap primary color */
+  border-radius: 10px;
+}
+
+#jobListContainer::-webkit-scrollbar-thumb:hover {
+  background: #e8ebf0;
+  /* Slightly darker on hover */
+}
+
+.footer-link {
+  color: #b8b8b8;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+  padding-left: 4px;
+}
+
+.footer-icon {
+  transition: 0.3s;
+}
+
+.footer-icon:hover {
+  color: #00bfff !important;
+  transform: translateY(-3px);
+}
+
+.developer-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}

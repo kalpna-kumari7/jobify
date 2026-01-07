@@ -1,0 +1,117 @@
+/* ===== Basic layout ===== */
+body {
+  background: #f4f6fb;
+  font-family: Inter, system-ui, Arial;
+}
+
+.sidebar {
+  background: #222831;
+  /* background: linear-gradient(180deg, #0d9488 0%, #115e59 100%); */
+  /* background: linear-gradient(180deg, #101013 0%, #764ba2 100%); */
+  color: #fff;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.sidebar .logo {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: .3px;
+  
+}
+
+.sidebar a {
+  color: #cfd8dc;
+  text-decoration: none;
+  display: block;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+.sidebar a:hover {
+  background: #39424a;
+  color: #fff;
+}
+
+.sidebar .profile {
+  margin: 20px 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.sidebar .profile img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.main {
+  padding: 22px;
+}
+
+/* ===== Cards / job list ===== */
+.job-card {
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(35, 40, 50, .06);
+  padding: 18px;
+  background: #fff;
+  margin-bottom: 14px;
+}
+
+.job-meta {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.badge-remote {
+  background: #e6f4ea;
+  color: #147a36;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* quick stats */
+.stat {
+  background: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(35, 40, 50, .04);
+}
+
+/* right panel lists */
+.list-card {
+  background: #fff;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+/* responsive */
+@media (max-width:991px) {
+  .sidebar {
+    min-height: auto;
+  }
+}
+
+
+
+
+/* footer */
+.footer-bg {
+  background-color: #000000;
+  /* pure black */
+  color: #fff;
+  /* white text for contrast */
+}
+
+.footer-bg a {
+  color: #f1f1f1;
+  /* light link color */
+}
+
+.footer-bg a:hover {
+  color: #ffd700;
+  /* gold hover for better look */
+}

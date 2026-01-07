@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="./js/logout.js"></script>
+       <script src="./js/checkLogin.js"></script>
+    <script>
+  $(document).ready(function () {
+    checkLogin("private"); // dashboard protect 
+  });
+</script>
+ 
+
+
+    <style>
+      .page-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 30px;
+      }
+
+      .education-card {
+        background: white;
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border-left: 5px solid #667eea;
+      }
+
+      .education-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        transform: translateX(5px);
+      }
+
+      .add-education-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .form-label {
+        font-weight: 600;
+        color: #475569;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+
+      .form-control,
+      .form-select {
+        border-radius: 10px;
+        border: 2px solid #e2e8f0;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(102, 126, 234, 0.3);
+      }
+
+      .btn-danger {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-danger:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+      }
+
+      .btn-edit {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 20px;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-edit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(79, 172, 254, 0.3);
+      }
+
+      .input-group-text {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        border-radius: 10px 0 0 10px;
+      }
+
+      .input-group .form-control,
+      .input-group .form-select {
+        border-left: 2px solid #e2e8f0;
+        border-radius: 0 10px 10px 0;
+      }
+
+      .badge-year {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 6px 15px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .badge-grade {
+        padding: 6px 15px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .badge-excellent {
+        background-color: #10b981;
+        color: white;
+      }
+
+      .badge-good {
+        background-color: #3b82f6;
+        color: white;
+      }
+
+      .badge-average {
+        background-color: #f59e0b;
+        color: white;
+      }
+
+      .degree-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 8px;
+      }
+
+      .institute-name {
+        font-size: 15px;
+        color: #64748b;
+        margin-bottom: 15px;
+      }
+
+      .section-title {
+        color: #1e293b;
+        font-weight: 700;
+        margin-bottom: 20px;
+        font-size: 22px;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #94a3b8;
+      }
+
+      .empty-state i {
+        font-size: 64px;
+        margin-bottom: 20px;
+        opacity: 0.5;
+      }
+
+      .required {
+        color: #ef4444;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div
+      id="preloader"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.6);
+        z-index: 9999;
+        backdrop-filter: blur(2px);
+      "
+    >
+      <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%)">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-2 fw-semibold text-primary">Processing...</p>
+      </div>
+    </div>
+
+    <div class="container-fluid">
+      <div class="row">
+        <!-- SIDEBAR -->
+        <aside class="col-12 col-md-3 col-lg-3 sidebar">
+          <div
+            class="profile d-flex justify-content-start align-content-center align-items-center gap-10"
+          >
+           <img
+              width="96"
+              height="96"
+              src="https://img.icons8.com/fluency/96/user-male-circle--v1.png"
+              alt="user-male-circle--v1"
+              class="rounded rounded-circle"
+              id="sidebarUserProfile"
+            />
+              <script>
+              // set user profile in sidebar
+                const userProfile  = localStorage.getItem("userProfileImage");
+                if(userProfile){
+                $("#sidebarUserProfile").attr("src", userProfile);
+                }
+
+            </script>
+            
+             <div class="mx-3">
+              <span style="font-weight: 600" id="displayUsername"></span> <br />
+              <span style="font-size: 13px; color: #7af131" id="displayRole">Employee</span>
+            </div>
+          </div>
+          <hr />
+
+          <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+              <i class="fa-solid fa-house me-2"></i> Dashboard
+            </a>
+
+            <a href="profile.html" class="nav-link">
+              <i class="fa-solid fa-user-circle me-2"></i> Profile
+            </a>
+
+            <a href="skill.html" class="nav-link">
+              <i class="fa-solid fa-lightbulb me-2"></i> Skills
+            </a>
+
+            <a href="" class="nav-link">
+              <i class="fa-solid fa-graduation-cap me-2"></i> Education
+            </a>
+
+            <a href="resume.html" class="nav-link">
+              <i class="fa-solid fa-file-alt me-2"></i> Resume
+            </a>
+
+            <a href="applied-jobs.html" class="nav-link">
+              <i class="fa-solid fa-briefcase me-2"></i> Applied Jobs
+            </a>
+
+            <a href="account.html" class="nav-link">
+              <i class="fa-solid fa-gear me-2"></i> Account
+            </a>
+
+            <a href="" id="logout-btn" class="nav-link">
+              <i class="fa-solid fa-sign-out-alt me-2"></i> Logout
+            </a>
+          </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="col-12 col-md-9 col-lg-9 main" id="mainContent">
+          <!-- Page Header -->
+          <div class="page-header">
+            <h2 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Manage Education</h2>
+            <p class="mb-0 mt-2" style="opacity: 0.9">
+              Add, update, or remove your educational qualifications
+            </p>
+          </div>
+
+          <!-- Add/Edit Education Form -->
+          <div class="add-education-card" id="educationForm" style="display: none">
+            <h4 class="section-title">
+              <i class="fas fa-plus-circle me-2" style="color: #667eea"></i>
+              <span id="formTitle">Add New Education</span>
+            </h4>
+            <form id="addEducationForm">
+              <input type="hidden" id="educationId" value="" />
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Degree<span class="required">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-graduation-cap"></i></span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="degree"
+                      placeholder="e.g., B.Tech in Computer Science"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Institute<span class="required">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-university"></i></span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="institute"
+                      placeholder="e.g., IIT Delhi"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Year of Passing<span class="required">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-calendar-check"></i></span>
+                    <!-- <select class="form-select" id="year_of_passing">
+                      <option value="">Select Year</option>
+                      <option value="2025">2025</option>
+                      <option value="2024">2024</option>
+                      <option value="2023">2023</option>
+                      <option value="2022">2022</option>
+                      <option value="2021">2021</option>
+                      <option value="2020">2020</option>
+                      <option value="2019">2019</option>
+                      <option value="2018">2018</option>
+                      <option value="2017">2017</option>
+                      <option value="2016">2016</option>
+                      <option value="2015">2015</option>
+                      <option value="2014">2014</option>
+                      <option value="2013">2013</option>
+                      <option value="2012">2012</option>
+                      <option value="2011">2011</option>
+                      <option value="2010">2010</option>
+                    </select> -->
+
+                    <select id="year_of_passing" class="form-select"></select>
+
+                    <script>
+                      const startYear = 2000;
+                      const endYear = 2030;
+                      const currentYear = new Date().getFullYear();
+
+                      const select = document.getElementById("year_of_passing");
+
+                      for (let year = endYear; year >= startYear; year--) {
+                        const option = document.createElement("option");
+                        option.value = year;
+                        option.textContent = year;
+                        if (year === currentYear) {
+                          option.setAttribute("selected", "selected");
+                        }
+
+                        select.appendChild(option);
+                      }
+                    </script>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Grade/Percentage<span class="required">*</span></label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-star"></i></span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="grade"
+                      placeholder="e.g., 8.5 CGPA or 85%"
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-save me-2"></i><span id="submitBtnText">Add Education</span>
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="cancelForm()"
+                  style="border-radius: 10px"
+                >
+                  <i class="fas fa-times me-2"></i>Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Add New Button -->
+          <div class="text-end mb-4" id="addNewBtn">
+            <button class="btn btn-primary btn-lg" onclick="showAddForm()">
+              <i class="fas fa-plus-circle me-2"></i>Add New Education
+            </button>
+          </div>
+
+          <!-- Education List -->
+          <div id="educationList">
+            <!-- Education cards will be displayed here -->
+          </div>
+          <!-- profile -->
+        </main>
+
+        <!-- FOOTER -->
+         <footer class="text-white text-center py-3 w-100" style="background-color: #0d1725">
+          <p>
+            Crafted with passion by
+            <span class="text-warning">Ashutosh Pandey</span> and <span class="text-warning"
+              >Kalpna Singh</span
+            >
+            during our <strong>Amdox Internship</strong>. Together, we build meaningful experiences
+            for users.
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <!-- js --------------------------------------------------------------------------------------- -->
+
+    <script>
+      let educationData = []; // Empty initially — will load from backend
+
+      // Load data from backend
+      function loadEducation() {
+        $("#preloader").fadeIn(200);
+        $.ajax({
+          url: "http://127.0.0.1:5000/dashboard/employee/get-education",
+          type: "GET",
+          xhrFields: { withCredentials: true },
+          crossDomain: true,
+          success: function (response) {
+            $("#preloader").fadeOut(200);
+            if (response.success) {
+              educationData = response.education || [];
+              displayEducation();
+              // console.log(educationData);
+            } else {
+              Toastify({
+                text: "⚠️ " + response.message,
+                duration: 3000,
+                gravity: "top",
+                position: "center",
+                style: { background: "linear-gradient(to right, #ff5f6d, #ffc371)" },
+              }).showToast();
+            }
+          },
+          error: function (xhr) {
+            $("#preloader").fadeOut(200);
+            console.error(xhr.responseText);
+            Toastify({
+              text: "❌ Failed to load education data!",
+              duration: 3000,
+              gravity: "top",
+              position: "center",
+              style: { background: "linear-gradient(to right, #ff5f6d, #ffc371)" },
+            }).showToast();
+          },
+        });
+      }
+
+      //   Display education cards
+      function displayEducation() {
+        const container = document.getElementById("educationList");
+        if (educationData.length === 0) {
+          container.innerHTML = `
+      <div class="add-education-card">
+        <div class="empty-state">
+          <i class="fas fa-graduation-cap"></i>
+          <h4>No Education Added</h4>
+          <p>Click "Add New Education" to add your educational qualifications</p>
+        </div>
+      </div>`;
+          return;
+        }
+
+        container.innerHTML = "";
+        educationData.forEach((edu) => {
+          // safely extract values
+          const degree = edu.degree || "";
+          const institute = edu.institute || "";
+          const year = edu.year_of_passing || "";
+          const grade = edu.grade || "";
+
+          let badgeClass = "badge-average";
+          const gradeText = String(grade);
+          const gradeValue = parseFloat(gradeText);
+
+          const card = `
+    <div class="education-card">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div class="flex-grow-1">
+          <div class="degree-name">${degree}</div>
+          <div class="institute-name"><i class="fas fa-university me-2"></i>${institute}</div>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-edit btn-sm" onclick="editEducation(${edu.id})"><i class="fas fa-edit me-1"></i>Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteEducation(${edu.id})"><i class="fas fa-trash-alt me-1"></i>Delete</button>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <span class="badge-year">${year}</span>
+        <span class="badge-grade ${badgeClass}">${grade}</span>
+      </div>
+    </div>
+  `;
+          container.innerHTML += card;
+        });
+      }
+
+      // Show Add Form
+      function showAddForm() {
+        $("#educationForm").slideDown(200);
+        $("#addNewBtn").hide();
+        $("#formTitle").html(
+          '<i class="fas fa-plus-circle me-2" style="color: #667eea;"></i>Add New Education'
+        );
+        $("#submitBtnText").text("Add Education");
+        $("#addEducationForm")[0].reset();
+        $("#educationId").val("");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      //   Cancel Form
+      function cancelForm() {
+        $("#educationForm").slideUp(200);
+        $("#addNewBtn").fadeIn(200);
+        $("#addEducationForm")[0].reset();
+      }
+
+      //   Edit Function
+      function editEducation(id) {
+        const edu = educationData.find((e) => e.id === id);
+        if (!edu) return;
+        $("#educationId").val(edu.id);
+        $("#degree").val(edu.degree);
+        $("#institute").val(edu.institute);
+         $("#year_of_passing").val(String(edu.year_of_passing)).trigger("change");
+        $("#grade").val(edu.grade);
+        $("#formTitle").html(
+          '<i class="fas fa-edit me-2" style="color: #667eea;"></i>Update Education'
+        );
+        $("#submitBtnText").text("Update Education");
+        $("#educationForm").slideDown(200);
+        $("#addNewBtn").hide();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      //   Delete Function
+      function deleteEducation(id) {
+        if (!confirm("Are you sure you want to delete this education entry?")) return;
+
+        $("#preloader").fadeIn(200);
+        $.ajax({
+          url: "http://127.0.0.1:5000/dashboard/employee/delete-education",
+          type: "DELETE",
+          xhrFields: { withCredentials: true },
+          crossDomain: true,
+          contentType: "application/json",
+          data: JSON.stringify({ id: id }),
+          success: function (res) {
+            $("#preloader").fadeOut(200);
+            if (res.success) {
+              Toastify({
+                text: "🗑️ Education deleted successfully!",
+                duration: 2500,
+                gravity: "top",
+                position: "center",
+                style: { background: "linear-gradient(to right, #ff5f6d, #ffc371)" },
+              }).showToast();
+              loadEducation();
+            } else {
+              Toastify({
+                text: "⚠️ " + res.message,
+                duration: 2500,
+                gravity: "top",
+                position: "center",
+                style: { background: "linear-gradient(to right, #ff5f6d, #ffc371)" },
+              }).showToast();
+            }
+          },
+          error: function () {
+            $("#preloader").fadeOut(200);
+            Toastify({
+              text: "❌ Server error deleting record!",
+              duration: 3000,
+              gravity: "top",
+              position: "center",
+              style: { background: "linear-gradient(to right, #ff5f6d, #ffc371)" },
+            }).showToast();
+          },
+        });
+      }
+
+      //   Submit Form (Add / Update)
+      $("#addEducationForm").on("submit", function (e) {
+        e.preventDefault();
+        const id = $("#educationId").val();
+        const formData = {
+          degree: $("#degree").val().trim(),
+          institute: $("#institute").val().trim(),
+          year_of_passing: $("#year_of_passing").val(),
+          grade: $("#grade").val().trim(),
+        };
+
+
+        if(id){
+          formData.id = id;
+        }
+
+
+        $("#preloader").fadeIn(200);
+
+        $.ajax({
+          url: "http://127.0.0.1:5000/dashboard/employee/add-education",
+          type: "POST",
+          data: JSON.stringify(formData),
+          contentType: "application/json",
+          xhrFields: { withCredentials: true },
+          success: function (res) {
+            $("#preloader").fadeOut(200);
+            if (res.success) {
+              Toastify({
+                text:res.message,
+                duration: 2500,
+                gravity: "top",
+                position: "center",
+                style: { background: "linear-gradient(to right, #00b09b, #96c93d)" },
+              }).showToast();
+              cancelForm();
+              loadEducation();
+            } else {
+              Toastify({
+                text: res.message,
+                duration: 3000,
+                gravity: "top",
+                position: "center",
+                style: { background: "linear-gradient(to right, #ff5f6d, #ffc371)" },
+              }).showToast();
+            }
+          },
+          error: function (xhr) {
+            $("#preloader").fadeOut(200);
+            console.error("Error:", xhr.responseText);
+            Toastify({
+              text: "❌ Server error, please try again.",
+              duration: 3000,
+              gravity: "top",
+              position: "center",
+              style: { background: "linear-gradient(to right, #ff5f6d, #ffc371)" },
+            }).showToast();
+          },
+        });
+      });
+
+      //   On Page Load
+      $(document).ready(() => loadEducation());
+
+
+      
+///show name sidebar
+      const savedName = localStorage.getItem("username");
+              if (savedName) {
+                $("#displayUsername").text(savedName);
+              }
+
+
+    </script>
+  </body>
+</html>

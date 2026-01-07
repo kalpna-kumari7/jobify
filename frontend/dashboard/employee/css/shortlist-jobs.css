@@ -1,0 +1,79 @@
+body {
+      background-color: #f4f6f9;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .page-header {
+      background: linear-gradient(90deg, #0052cc, #007bff);
+      color: #fff;
+      padding: 25px 30px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    .job-card {
+      background: #fff;
+      border: 1px solid #e1e5ee;
+      border-radius: 10px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .job-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .company-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: contain;
+      background-color: #f8f9fa;
+    }
+
+    .job-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .company-name {
+      font-size: 15px;
+      color: #6c757d;
+    }
+
+    .location {
+      color: #007bff;
+      font-size: 14px;
+    }
+
+    .btn-remove {
+      border-radius: 30px;
+      font-size: 14px;
+    }
+
+    .favorite {
+      cursor: pointer;
+      font-size: 20px;
+      color: #ccc;
+    }
+
+    .favorite.active {
+      color: #ffb400;
+    }
+
+    .no-jobs {
+      text-align: center;
+      padding: 50px 0;
+      color: #777;
+    }
+
+    .search-bar input {
+      border-radius: 30px;
+      border: 1px solid #ced4da;
+      padding: 10px 20px;
+      width: 100%;
+      max-width: 400px;
+    }

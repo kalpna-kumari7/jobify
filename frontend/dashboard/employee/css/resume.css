@@ -1,0 +1,84 @@
+ body {
+      background: #f8fafc;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .resume-container {
+      max-width: 700px;
+      margin: 60px auto;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 40px;
+    }
+
+    .resume-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .resume-header h3 {
+      font-weight: 600;
+      color: #1d3557;
+    }
+
+    .upload-box {
+      border: 2px dashed #ccc;
+      border-radius: 10px;
+      padding: 40px;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .upload-box.dragover {
+      border-color: #457b9d;
+      background: #f1f8ff;
+    }
+
+    .upload-box i {
+      font-size: 45px;
+      color: #457b9d;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      background: #457b9d;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: #1d3557;
+    }
+
+    .uploaded-file {
+      font-size: 15px;
+      color: #333;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #888;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .preview-box {
+      background: #f7f9fc;
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .preview-box p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .success-alert {
+      display: none;
+    }

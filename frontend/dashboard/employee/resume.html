@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="./js/logout.js"></script>
+       <script src="./js/checkLogin.js"></script>
+
+        <script>
+  $(document).ready(function () {
+    checkLogin("private"); // dashboard protect 
+  });
+</script>
+
+
+    <style>
+      .upload-box {
+        width: 100%;
+        max-width: 500px;
+        margin: 100px auto;
+        background: #fff;
+        border: 2px dashed #4c6fff;
+        border-radius: 12px;
+        text-align: center;
+        padding: 40px 20px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .upload-box:hover {
+        background-color: #f0f7ff;
+      }
+      #fileInput {
+        display: none;
+      }
+
+      .page-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-bottom: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- SIDEBAR -->
+        <aside class="col-12 col-md-3 col-lg-3 sidebar">
+          <div
+            class="profile d-flex justify-content-start align-content-center align-items-center gap-10"
+          >
+           <img
+              width="96"
+              height="96"
+              src="https://img.icons8.com/fluency/96/user-male-circle--v1.png"
+              alt="user-male-circle--v1"
+              class="rounded rounded-circle"
+              id="sidebarUserProfile"
+            />
+              <script>
+              // set user profile in sidebar
+                const userProfile  = localStorage.getItem("userProfileImage");
+                  if(userProfile){
+                $("#sidebarUserProfile").attr("src", userProfile);
+                }
+
+            </script>
+            
+             <div class="mx-3">
+              <span style="font-weight: 600" id="displayUsername"></span> <br />
+              <span style="font-size: 13px; color: #7af131" id="displayRole">Employee</span>
+            </div>
+          </div>
+          <hr />
+
+          <nav class="nav flex-column">
+            <a href="index.html" class="nav-link">
+              <i class="fa-solid fa-house me-2"></i> Dashboard
+            </a>
+
+            <a href="profile.html" class="nav-link">
+              <i class="fa-solid fa-user-circle me-2"></i> Profile
+            </a>
+
+            <a href="skill.html" class="nav-link">
+              <i class="fa-solid fa-lightbulb me-2"></i> Skills
+            </a>
+
+            <a href="education.html" class="nav-link">
+              <i class="fa-solid fa-graduation-cap me-2"></i> Education
+            </a>
+
+            <a href="" class="nav-link"> <i class="fa-solid fa-file-alt me-2"></i> Resume </a>
+
+            <a href="applied-jobs.html" class="nav-link">
+              <i class="fa-solid fa-briefcase me-2"></i> Applied Jobs
+            </a>
+
+            <a href="account.html" class="nav-link">
+              <i class="fa-solid fa-gear me-2"></i> Account
+            </a>
+
+            <a href="" id="logout-btn" class="nav-link">
+              <i class="fa-solid fa-sign-out-alt me-2"></i> Logout
+            </a>
+          </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="col-12 col-md-9 col-lg-9 main" id="mainContent">
+          <div class="page-header">
+            <h2 class="mb-0"><i class="fas fa-cog me-2"></i>Upload Your Resume</h2>
+            <p class="mb-0 mt-2" style="opacity: 0.9">
+              Upload and view your resume. Your resume will be shared with the employer or company
+              where you apply for a job.
+            </p>
+          </div>
+          <div class="row">
+            <div
+              class="col d-flex align-items-center gap-3 align-content-center justify-content-end p-2 rounded"
+            >
+              <button class="btn btn-primary btn-lg" id="view">view resume</button>
+            </div>
+          </div>
+
+          <div class="upload-box shadow" id="dropArea">
+            <h4 class="mb-3">Upload Your Resume</h4>
+            <p class="text-muted mb-2">Drag & drop file or click below to select</p>
+            <button class="btn btn-primary" id="selectBtn">Choose File</button>
+            <input type="file" id="fileInput" />
+          </div>
+        </main>
+
+        <!-- FOOTER -->
+      <footer class="text-white text-center py-3 w-100" style="background-color: #0d1725">
+          <p>
+            Crafted with passion by
+            <span class="text-warning">Ashutosh Pandey</span> and <span class="text-warning"
+              >Kalpna Singh</span
+            >
+            during our <strong>Amdox Internship</strong>. Together, we build meaningful experiences
+            for users.
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      // File select
+      const fileInput = $("#fileInput");
+      const selectBtn = $("#selectBtn");
+      const dropArea = $("#dropArea");
+
+      selectBtn.on("click", function (e) {
+        e.preventDefault();
+        fileInput.click();
+      });
+
+      // Drag & drop support
+      dropArea.on("dragover", function (e) {
+        e.preventDefault();
+        dropArea.css("background", "#e6f0ff");
+      });
+
+      dropArea.on("dragleave", function () {
+        dropArea.css("background", "#fff");
+      });
+
+      dropArea.on("drop", function (e) {
+        e.preventDefault();
+        const file = e.originalEvent.dataTransfer.files[0];
+        uploadFile(file);
+      });
+
+      // On file select
+      fileInput.on("change", function (e) {
+        const file = e.target.files[0];
+        if (file) {
+          uploadFile(file);
+        }
+      });
+
+      // AJAX Upload (JSON Response)
+      function uploadFile(file) {
+        const formData = new FormData();
+        formData.append("resume", file);
+
+        $.ajax({
+          url: "http://127.0.0.1:5000/dashboard/employee/upload-resume",
+          type: "POST",
+          data: formData,
+          contentType: false,
+          processData: false,
+          xhrFields: { withCredentials: true },
+          crossDomain: true,
+          success: function (res) {
+            if (res.success) {
+              // console.log(res.message || "File uploaded successfully", "success");
+              alert("file uploaded");
+            } else {
+              // console.log(res.message || "Upload failed", "error");
+              alert("can't uploaded");
+            }
+          },
+          error: function (xhr) {
+            // showToast("Internal Server Error", "error");
+            console.log(xhr);
+          },
+        });
+      }
+
+      //*********************
+      $(document).ready(function () {
+        checkResumeStatus();
+      });
+
+      // Function to check if resume uploaded
+      function checkResumeStatus() {
+        $.ajax({
+          url: "http://127.0.0.1:5000/dashboard/employee/get-resume",
+          type: "GET",
+          xhrFields: { withCredentials: true },
+          crossDomain: true,
+          success: function (res) {
+            if (res.success && res.resume.length > 0) {
+              // Show buttons
+              $("#view").show();
+
+              // Set "View Resume" button link
+              $("#view")
+                .off("click")
+                .on("click", function () {
+                  window.open(`http://127.0.0.1:5000/uploads/${res.resume[0].file_name}`, "_blank");
+                });
+            } else {
+              // Hide buttons if not uploaded
+              $("#view").hide();
+            }
+          },
+          error: function (xhr) {
+            console.log("Error fetching resume status", xhr);
+          },
+        });
+      }
+
+
+
+      
+///show name sidebar
+      const savedName = localStorage.getItem("username");
+              if (savedName) {
+                $("#displayUsername").text(savedName);
+              }
+    </script>
+  </body>
+</html>
